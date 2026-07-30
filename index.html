@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsightBoard — BI Dashboard</title>
+  <meta name="description" content="A responsive Business Intelligence dashboard with interactive charts, filters, and data tables." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ====================== OVERLAY (mobile) ====================== -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ====================== SIDEBAR ====================== -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">📊</div>
+    <div>
+      <div class="logo-text">InsightBoard</div>
+      <div class="logo-sub">Business Intelligence</div>
+    </div>
+  </div>
+
+  <div class="sidebar-section-label">Main Menu</div>
+
+  <nav>
+    <div class="nav-item active">
+      <span class="nav-icon">🏠</span> Overview
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">📈</span> Revenue
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">🛒</span> Orders
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">👥</span> Customers
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">📦</span> Products
+    </div>
+  </nav>
+
+  <div class="sidebar-section-label">Analytics</div>
+
+  <nav>
+    <div class="nav-item">
+      <span class="nav-icon">🗺️</span> Regions
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">📋</span> Reports
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">⚙️</span> Settings
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <strong>Sample Dataset</strong>
+    Fiscal Year 2024 · 50 records
+  </div>
+</aside>
+
+<!-- ====================== MAIN ====================== -->
+<div class="main-wrapper">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+      <div class="header-title">
+        <h1>Overview Dashboard</h1>
+        <p id="live-clock">Loading…</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-badge">
+        <span class="dot"></span>
+        Live Data
+      </div>
+      <div class="header-badge">📅 FY 2024</div>
+      <div class="avatar">AS</div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <main class="page-content">
+
+    <!-- ===== FILTER BAR ===== -->
+    <section class="filter-bar" aria-label="Dashboard filters">
+
+      <div class="filter-group">
+        <label for="filter-category">Category</label>
+        <select id="filter-category">
+          <option value="all">All Categories</option>
+          <option>Electronics</option>
+          <option>Clothing</option>
+          <option>Home &amp; Garden</option>
+          <option>Sports</option>
+          <option>Books</option>
+          <option>Toys</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-region">Region</label>
+        <select id="filter-region">
+          <option value="all">All Regions</option>
+          <option>North</option>
+          <option>South</option>
+          <option>East</option>
+          <option>West</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-from">From Month</label>
+        <input type="month" id="filter-from" min="2024-01" max="2024-12" />
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-to">To Month</label>
+        <input type="month" id="filter-to" min="2024-01" max="2024-12" />
+      </div>
+
+      <div class="filter-actions">
+        <button class="btn btn-primary" id="btn-apply">Apply</button>
+        <button class="btn btn-ghost"   id="btn-reset">Reset</button>
+      </div>
+
+    </section>
+
+    <!-- ===== KPI CARDS ===== -->
+    <section class="kpi-grid" aria-label="Key performance indicators">
+
+      <div class="kpi-card indigo">
+        <div class="kpi-header">
+          <span class="kpi-label">Total Revenue</span>
+          <div class="kpi-icon">💰</div>
+        </div>
+        <div class="kpi-value" id="kpi-revenue">—</div>
+        <div class="kpi-footer">
+          <span class="kpi-change up">▲ 18.4%</span>
+          <span class="kpi-footer-label">vs last year</span>
+        </div>
+      </div>
+
+      <div class="kpi-card cyan">
+        <div class="kpi-header">
+          <span class="kpi-label">Total Orders</span>
+          <div class="kpi-icon">🛒</div>
+        </div>
+        <div class="kpi-value" id="kpi-orders">—</div>
+        <div class="kpi-footer">
+          <span class="kpi-change up">▲ 12.1%</span>
+          <span class="kpi-footer-label">vs last year</span>
+        </div>
+      </div>
+
+      <div class="kpi-card green">
+        <div class="kpi-header">
+          <span class="kpi-label">New Customers</span>
+          <div class="kpi-icon">👥</div>
+        </div>
+        <div class="kpi-value" id="kpi-customers">—</div>
+        <div class="kpi-footer">
+          <span class="kpi-change up">▲ 9.7%</span>
+          <span class="kpi-footer-label">vs last year</span>
+        </div>
+      </div>
+
+      <div class="kpi-card amber">
+        <div class="kpi-header">
+          <span class="kpi-label">Avg. Order Value</span>
+          <div class="kpi-icon">📊</div>
+        </div>
+        <div class="kpi-value" id="kpi-aov">—</div>
+        <div class="kpi-footer">
+          <span class="kpi-change down">▼ 2.3%</span>
+          <span class="kpi-footer-label">vs last year</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== CHARTS ROW 1: Trend + Category ===== -->
+    <section class="chart-grid" aria-label="Revenue and category charts">
+
+      <!-- Revenue Trend -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Revenue &amp; Orders Trend</div>
+            <div class="card-subtitle">Monthly performance · FY 2024</div>
+          </div>
+          <span class="card-badge">2024</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-trend" height="220"></canvas>
+        </div>
+      </div>
+
+      <!-- Category Donut -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Revenue by Category</div>
+            <div class="card-subtitle">Share of total revenue</div>
+          </div>
+        </div>
+        <div class="chart-container" style="max-width:220px;margin:0 auto">
+          <canvas id="chart-category" height="220"></canvas>
+        </div>
+        <ul class="legend-list" id="category-legend"></ul>
+      </div>
+
+    </section>
+
+    <!-- ===== REGION CARDS ===== -->
+    <section aria-label="Revenue by region">
+      <div class="table-toolbar" style="margin-bottom:14px">
+        <h2 class="card-title">Revenue by Region</h2>
+      </div>
+      <div class="region-grid" id="region-grid"></div>
+    </section>
+
+    <!-- ===== CHARTS ROW 2: Orders Bar + Returns ===== -->
+    <section class="chart-grid-3" aria-label="Orders and returns charts">
+
+      <div class="card" style="grid-column: span 2">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Monthly Orders</div>
+            <div class="card-subtitle">Volume per month · FY 2024</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-orders" height="180"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Customers vs Returns</div>
+            <div class="card-subtitle">Monthly breakdown</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-returns" height="180"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== TRANSACTIONS TABLE ===== -->
+    <section class="table-section" aria-label="Transactions table">
+
+      <div class="table-toolbar">
+        <h2>Recent Transactions</h2>
+        <div class="table-toolbar-right">
+          <span class="table-count" id="table-count">50 records</span>
+          <input
+            type="search"
+            class="search-box"
+            id="table-search"
+            placeholder="🔍 Search…"
+            aria-label="Search transactions"
+          />
+        </div>
+      </div>
+
+      <div class="card" style="padding:0">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-col="id">Order ID <span class="sort-icon">↕</span></th>
+                <th data-col="date">Date <span class="sort-icon">↓</span></th>
+                <th data-col="product">Product <span class="sort-icon">↕</span></th>
+                <th data-col="category">Category <span class="sort-icon">↕</span></th>
+                <th data-col="region">Region <span class="sort-icon">↕</span></th>
+                <th data-col="qty" style="text-align:right">Qty <span class="sort-icon">↕</span></th>
+                <th data-col="price" style="text-align:right">Price <span class="sort-icon">↕</span></th>
+                <th data-col="total" style="text-align:right">Total <span class="sort-icon">↕</span></th>
+                <th data-col="status">Status <span class="sort-icon">↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <span id="page-info"></span>
+          <div class="pagination-btns" id="page-btns"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Scripts -->
+<script src="data/sample-data.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
